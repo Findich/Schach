@@ -6,14 +6,15 @@ root.title("Chess")
 
 class Game():
     def __init__(self):
-        board = Chessboard("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR")
-        self.updateVisuals(board)
+        self.board = Chessboard("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR")
+        self.updateVisuals(self.board)
 
     def updateVisuals(self, board):
+        print("update")
         board.canvas = tk.Canvas(root, width=784, height=784)
         board.image = tk.PhotoImage(file="Images/Boards/board.png")
-        board.canvas.pack()
         board.canvas.create_image(0, 0, anchor="nw", image=board.image)
+        board.canvas.pack()
 
 
 
@@ -21,7 +22,7 @@ class Game():
 class Chessboard():
     def __init__(self, fen):
         self.turn = "w"
-        self.position = self.loadPosition(fen)
+        self.position = fen
 
     def loadPosition(self, fen):
         position = {(x, y): None for x in range(8) for y in range(8)}
@@ -32,11 +33,11 @@ class Chessboard():
             if char.isalpha():
                 type = char
                 pos = (pos[0] + 1, pos[1])
+                position[pos] = Chesspiece(self, char, pos)
             if char.isdigit():
                 pos = (pos[0] + int(char), pos[1])
             if char == '/':
                 pos = (pos[0], pos[1] + 1)
-            position[pos] = Chesspiece(self, int(char), pos)
             if char == " ":
                 break
         self.turn = fen[1]
@@ -76,7 +77,7 @@ class Chesspiece():
         self.type = type
         self.pos = pos
         self.setMoveset()
-        self.set(self, board, pos)
+        self.set(board, pos)
 
     def set(self, board, pos):
         board.position[pos] = self
@@ -125,5 +126,5 @@ class Chesspiece():
                     if self.oneMove:
                         break
                     
-                    
+game = Game()
 root.mainloop()
