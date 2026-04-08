@@ -79,11 +79,9 @@ class Chessboard():
 
     def inputManager(self, input):
         pos = (int((input.x-8)/96), int((input.y - 8)/96))
-        print(pos)
         if pos in self.position and self.position[pos].color == self.turn:
             self.moves = self.calcLegal(self.position[pos])
             self.piece = self.position[pos]
-            print(self.moves)
         else:
             for move in self.moves:
                 if pos == move:
