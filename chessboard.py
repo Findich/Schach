@@ -157,12 +157,24 @@ class Chessboard():
                         if self.onemove:
                             break
             if self.type == "p":
-                if (self.pos[0], self.pos[1] + 1 * self.direction) in position:
+                if not (self.pos[0], self.pos[1] + 1 * self.direction) in position:
                     moves.append((self.pos[0], self.pos[1] + 1 * self.direction))
+                    if self.color == "w":
+                        if self.pos[1] == 6 and not (self.pos[0], self.pos[1] + 2 * self.direction) in position:
+                            moves.append((self.pos[0], self.pos[1] + 2 * self.direction))
+                    if self.color == "b":
+                        if self.pos[1] == 1 and not (self.pos[0], self.pos[1] + 2 * self.direction) in position:
+                            moves.append((self.pos[0], self.pos[1] + 2 * self.direction))
+                if (self.pos[0] + 1, self.pos[1] + 1 * self.direction) in position and position[(self.pos[0] + 1, self.pos[1] + 1 * self.direction)].color != self.color:
+                    moves.append((self.pos[0] + 1, self.pos[1] + 1 * self.direction))
+                if (self.pos[0] - 1, self.pos[1] + 1 * self.direction) in position and position[(self.pos[0] - 1, self.pos[1] + 1 * self.direction)].color != self.color:
+                    moves.append((self.pos[0] - 1, self.pos[1] + 1 * self.direction))
+                            
+            print(moves)
             return moves
         
 
-board = Chessboard("rnbqkbnr/8/8/8/8/8/8/RNBQKBNR w KQkq - 0 1")
+board = Chessboard("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
 board.createVisuals()
 
 root.mainloop()
